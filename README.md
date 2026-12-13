@@ -203,14 +203,4 @@ Forecasting_Project/
 ├── results/            (plots used in this README)
 └── README.md
 ```
-
 ---
-
-## Author
-
-**Anthony Ndekere**, Applied Data Science | Time-Series Forecasting | Bayesian Modelling
-
-- GitHub: [Anthony-N-Kamau](https://github.com/Anthony-N-Kamau)
-- LinkedIn: [Anthony Kamau](https://www.linkedin.com/in/anthonykamau/)
-
-Dataset: Kaggle *Store Item Demand Forecasting Challenge*.
