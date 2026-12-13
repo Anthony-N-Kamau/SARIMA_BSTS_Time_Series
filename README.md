@@ -42,10 +42,7 @@ than SARIMA:
 -   BSTS RMSE was approximately **36.8% lower** than SARIMA's.
 
 However, BSTS's average 95% prediction-interval width was **10,487.30**,
-compared with **2,406.23** for SARIMA. BSTS therefore achieved 100%
-empirical test coverage with much wider intervals. This is an important
-trade-off: better point forecasts do not automatically mean more useful
-uncertainty estimates. BSTS used a stochastic local-level component. Over our 183-day forecasting horizon, uncertainty in that component accumulated, contributing to the wide intervals
+compared with **2,406.23** for SARIMA. BSTS used a stochastic local-level component. Over our 183-day forecasting horizon, uncertainty in that component accumulated, contributing to the wide intervals
 
 The findings and their limitations are discussed in detail below.
 
