@@ -14,7 +14,7 @@ A beginner-friendly project that predicts daily sales for one supermarket store 
 
 ---
 
-## 1. Key Ideas in Plain Language
+## 1. Key Ideas
 
 | Term | Simple meaning |
 |---|---|
