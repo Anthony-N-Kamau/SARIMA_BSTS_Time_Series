@@ -55,48 +55,21 @@ The findings and their limitations are discussed in detail below.
 SARIMA stands for **Seasonal Autoregressive Integrated Moving Average**.
 It extends ARIMA by explicitly modelling repeating seasonal patterns.
 
-A SARIMA model is written as:
-
-\[ SARIMA(p,d,q)(P,D,Q)\_m \]
-
-  -----------------------------------------------------------------------
-  Parameter                           Meaning
-  ----------------------------------- -----------------------------------
-  `p`                                 Non-seasonal autoregressive order:
-                                      dependence on previous observations
-
-  `d`                                 Number of non-seasonal differences
-
-  `q`                                 Non-seasonal moving-average order:
-                                      dependence on previous forecast
-                                      errors
-
-  `P`                                 Seasonal autoregressive order
-
-  `D`                                 Seasonal differencing order
-
-  `Q`                                 Seasonal moving-average order
-
-  `m`                                 Seasonal period; `7` represents
-                                      weekly seasonality in daily data
-  -----------------------------------------------------------------------
-
 In practical terms, SARIMA uses historical observations, differenced
 values, and past forecast errors to estimate future values. Seasonal
 terms allow the model to represent patterns that repeat at a specified
 interval.
 
 In this project, SARIMA is implemented using `SARIMAX` from
-`statsmodels`, without external regressors. Sixteen candidate
-configurations are evaluated. AIC is used to screen candidate models,
-while validation RMSE is used to select the final specification.
+`statsmodels`, without external regressors because our aim is to compare how SARIMA and BSTS model the historical behaviour of retail demand using the sales time series itself, rather than investigate how external factors influence demand. 
+Sixteen candidate configurations are evaluated. AIC is used to screen candidate models, while validation RMSE is used to select the final specification.
 
 **Why SARIMA?**
 
 -   It is an established statistical forecasting method.
 -   Its parameters have a recognisable time-series interpretation.
 -   It provides point forecasts and model-based prediction intervals.
--   It offers a useful benchmark for evaluating a Bayesian structural
+-   It offers a useful benchmark for comparing a Bayesian structural
     approach.
 
 ### 2.2 Bayesian Structural Time Series (BSTS)
@@ -107,14 +80,11 @@ these may include a changing level, trend, seasonality, regression
 effects, and observation noise.
 
 The BSTS model in this project contains three components:
+1. **Stochastic local level**: The model allows the underlying sales level to change gradually over time, with some random variation.
 
-1.  **Stochastic local level:** the underlying level evolves over time
-    as a Gaussian random walk.
-2.  **Weekly seasonality:** two Fourier harmonics are used to represent
-    a repeating seven-day pattern through sine and cosine features.
-3.  **Observation noise:** a Gaussian likelihood represents variation
-    around the expected value formed by the local level and seasonal
-    component.
+2. **Weekly seasonality**: The model uses sine and cosine patterns to capture repeating changes in sales across the seven days of the week.
+
+3. **Observation noise**: The model allows for random differences between the expected sales and the actual sales recorded.
 
 The model is estimated in PyMC using **Automatic Differentiation
 Variational Inference (ADVI)**. ADVI approximates the posterior
