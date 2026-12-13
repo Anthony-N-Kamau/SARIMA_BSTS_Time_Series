@@ -29,8 +29,8 @@ A beginner-friendly project that predicts daily sales for one supermarket store 
 | Cell | What it does | Why | What the result tells us |
 |---|---|---|---|
 | Load libraries | Imports pandas, numpy, matplotlib, seaborn and sets plot style and a random seed (42). | Tools needed for the whole notebook. The seed makes results repeatable. |  |
-| Statistical tools | Imports tests and plots from `statsmodels`. | Needed later for stationarity tests and ACF/PACF plots. | Nothing to interpret. |
-| Load the dataset | Reads `data/train.csv`. | Gets the data into Python. | Nothing to interpret. |
+| Statistical tools | Imports tests and plots from `statsmodels`. | Needed later for stationarity tests and ACF/PACF plots. |  |
+| Load the dataset | Reads `data/train.csv`. | Gets the data into Python. |  |
 | Inspect the dataset | Shows number of rows and columns, first and last rows, data types, missing values, summary stats. | A first health check before any analysis. | 4 columns (`date`, `store`, `item`, `sales`), no missing values. |
 
 ### Part B: Cleaning and exploring (EDA)
