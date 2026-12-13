@@ -14,25 +14,6 @@ A beginner-friendly project that predicts daily sales for one supermarket store 
 
 ---
 
-## 1. Key Ideas
-
-| Term | Simple meaning |
-|---|---|
-| **Time series** | Numbers recorded in time order (here, sales per day). |
-| **Trend** | Slow rise or fall over a long time. |
-| **Seasonality** | A pattern that repeats (here, every 7 days). |
-| **Stationary** | A series whose average and spread stay roughly the same over time. Many models work best on these. |
-| **Differencing** | Replacing each value with "today minus yesterday" to remove the trend. |
-| **Autocorrelation** | Today's value being related to earlier values. |
-| **Train / Validation / Test** | Train = the model learns. Validation = we compare options. Test = the final exam on data the model never saw. |
-| **MAE** | Average size of the error, in units sold. Lower is better. |
-| **RMSE** | Like MAE, but punishes big mistakes more. Lower is better. |
-| **sMAPE** | Error as a percentage. Lower is better. |
-| **Prediction interval** | A range where we expect the real value to fall. A "95% interval" should catch about 95 of 100 real values. |
-| **Coverage** | How often real values actually landed inside the interval. |
-
----
-
 ## 2. The Data
 
 - **Source:** Kaggle *Store Item Demand Forecasting Challenge* (`train.csv`), 913,000 rows, 10 stores, 50 items, 2013 to 2017.
